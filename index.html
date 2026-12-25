@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12243a">
+  <meta name="description" content="PUSHPAK is a simple marketplace demo for bulk goods, sellers, and transporters in India.">
+  <title>PUSHPAK — Source smarter. Buy direct.</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar">
+      <a class="brand" href="#marketplace" aria-label="PUSHPAK home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span><strong>PUSHPAK</strong><small>BUSINESS MARKETPLACE</small></span>
+      </a>
+      <div class="location"><span aria-hidden="true">⌖</span><span>Shopping near<strong>Ravulapalem, AP</strong></span></div>
+      <label class="search-box">
+        <span class="sr-only">Search the marketplace</span>
+        <input id="searchInput" type="search" placeholder="Search rice, steel, vegetables…" autocomplete="off">
+        <button id="searchButton" type="button" aria-label="Search">⌕</button>
+      </label>
+      <div class="header-actions">
+        <label class="role-picker">Demo role
+          <select id="roleSelect" aria-label="Choose demo role">
+            <option value="buyer">Buyer</option>
+            <option value="seller">Seller</option>
+            <option value="transporter">Transporter</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+        <button class="cart-button" id="openCart" type="button" aria-label="Open cart">Cart <span id="cartCount">0</span></button>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page="marketplace">Marketplace</button>
+      <button class="nav-link" data-page="orders">My orders</button>
+      <button class="nav-link" data-page="seller">Seller dashboard</button>
+      <button class="nav-link" data-page="transport">Transport</button>
+      <button class="nav-link" data-page="admin">Admin demo</button>
+      <span class="nav-note">Every load matters. Every journey counts.</span>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <section class="page active" id="page-marketplace" aria-labelledby="marketTitle">
+      <section class="hero">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85" alt="Sunlit green fields ready for harvest" class="hero-image">
+        <div class="hero-copy">
+          <span class="eyebrow">A better way to source in India</span>
+          <h1 id="marketTitle">Source smarter.<br>Buy direct.</h1>
+          <p>Find real stock from farmers and suppliers. Compare bulk prices, place an order, and connect with the seller.</p>
+          <a href="#productsHeading" class="button button-light">Explore products <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="benefit-row" aria-label="Marketplace benefits">
+        <article><span class="benefit-icon">✓</span><div><strong>Verified sellers</strong><small>Find reviewed local businesses</small></div></article>
+        <article><span class="benefit-icon">₹</span><div><strong>Clear bulk pricing</strong><small>See minimum order and stock</small></div></article>
+        <article><span class="benefit-icon">↔</span><div><strong>Direct connection</strong><small>Talk after order confirmation</small></div></article>
+      </section>
+
+      <section class="section-block" aria-labelledby="categoryHeading">
+        <div class="section-heading"><div><h2 id="categoryHeading">Shop by category</h2><p>Eight useful categories for business buying.</p></div></div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </section>
+
+      <section class="section-block" id="productsSection" aria-labelledby="productsHeading">
+        <div class="section-heading section-heading-row">
+          <div><h2 id="productsHeading">Bulk picks for your business</h2><p id="resultCount">Browse sample listings from local sellers.</p></div>
+          <label class="sort-label">Sort by
+            <select id="sortSelect" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-row" id="filterChips" aria-label="Filter by category"></div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <section class="seller-callout">
+        <div><span class="eyebrow">For farmers and suppliers</span><h2>Your stock deserves more buyers.</h2><p>List products for free and update your stock when it changes.</p></div>
+        <button class="button button-light" data-page="seller">Open seller dashboard <span aria-hidden="true">→</span></button>
+      </section>
+    </section>
+
+    <section class="page" id="page-orders" aria-labelledby="ordersTitle" hidden>
+      <div class="page-heading"><span class="eyebrow dark">Buyer and seller activity</span><h1 id="ordersTitle">Orders & reviews</h1><p>Review order status and leave a two-way review after a completed order.</p></div>
+      <div id="ordersContent"></div>
+    </section>
+
+    <section class="page" id="page-seller" aria-labelledby="sellerTitle" hidden>
+      <div class="page-heading heading-with-action"><div><span class="eyebrow dark">Seller workspace</span><h1 id="sellerTitle">Your seller dashboard</h1><p>Manage sample listings and update available stock.</p></div><button class="button" id="addProductButton">＋ Add product</button></div>
+      <div class="stat-grid" id="sellerStats"></div>
+      <div class="notice"><strong>Seller verification</strong><span>Demo status: documents are not collected here. A secure document upload and admin review service is required for a real launch.</span></div>
+      <div class="panel">
+        <div class="panel-heading"><div><h2>My product listings</h2><p>Selling on PUSHPAK is free in this plan.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Minimum order</th><th>Status</th><th>Update stock</th></tr></thead><tbody id="sellerInventory"></tbody></table></div>
+      </div>
+      <div class="panel profile-panel"><div><h2>Seller profile</h2><p><strong>Lakshmi Agro Traders</strong> · Ravulapalem, Andhra Pradesh</p><p>Verified badge: sample only · Phone contact stays hidden until a confirmed order.</p></div><button class="button button-outline" id="editProfileButton">Edit sample profile</button></div>
+    </section>
+
+    <section class="page" id="page-transport" aria-labelledby="transportTitle" hidden>
+      <div class="page-heading heading-with-action"><div><span class="eyebrow dark">Optional delivery help</span><h1 id="transportTitle">Transport marketplace</h1><p>Buyers can choose transport after ordering goods. Freight is arranged directly with the transporter.</p></div><button class="button" id="addVehicleButton">＋ Add vehicle</button></div>
+      <div class="notice"><strong>Transporter plan</strong><span>₹100 per active vehicle per month in the proposed model. This demo does not collect subscriptions or vehicle documents.</span></div>
+      <div class="transport-search panel">
+        <div class="panel-heading"><div><h2>Find a suitable vehicle</h2><p>Simple capacity and distance matching demo. No AI or live maps are connected.</p></div></div>
+        <form id="transportSearchForm" class="transport-form">
+          <label>Goods weight (kg)<input id="loadWeight" type="number" min="1" value="2500" required></label>
+          <label>Pickup<input id="pickupLocation" value="Ravulapalem" required></label>
+          <label>Delivery<input id="deliveryLocation" placeholder="Enter destination" value="Vijayawada" required></label>
+          <label>Search radius<select id="distanceRadius"><option value="10">Within 10 km</option><option value="25">Within 25 km</option><option value="50" selected>Within 50 km</option><option value="100">Within 100 km</option></select></label>
+          <button class="button" type="submit">Find vehicles</button>
+        </form>
+        <div class="match-list" id="vehicleMatches"></div>
+      </div>
+      <div class="two-column">
+        <div class="panel"><div class="panel-heading"><div><h2>My vehicles</h2><p>Vehicle status and sample subscription state.</p></div></div><div id="vehicleList"></div></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Transport requests</h2><p>Request → transporter accepts → buyer confirms.</p></div></div><div id="transportBookings"></div></div>
+      </div>
+      <div class="panel return-panel"><div class="panel-heading"><div><h2>Return-load board</h2><p>Match a truck’s return route with another nearby order.</p></div><button class="small-button" id="addReturnLoad" type="button">Post a sample load</button></div><div id="returnLoadList"></div><p class="small-copy">Sample routes only. Live matching needs location data, available loads, and user consent.</p></div>
+    </section>
+
+    <section class="page" id="page-admin" aria-labelledby="adminTitle" hidden>
+      <div class="page-heading"><span class="eyebrow dark">Sample control room</span><h1 id="adminTitle">Admin dashboard</h1><p>Review example users and activity. A real admin view must be protected by server-side access controls.</p></div>
+      <div class="stat-grid" id="adminStats"></div>
+      <div class="two-column">
+        <div class="panel"><div class="panel-heading"><div><h2>Verification queue</h2><p>Sample sellers and transporters awaiting review.</p></div></div><div id="verificationQueue"></div></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Platform activity</h2><p>Demo totals from the sample data.</p></div></div><div id="adminActivity"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="#marketplace"><span class="brand-mark">P</span><span><strong>PUSHPAK</strong><small>BUSINESS MARKETPLACE</small></span></a><p>Every load matters. Every journey counts.</p><span>Simple marketplace demo · Sample data</span></div></footer>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-heading"><div><span class="eyebrow dark">Buyer cart</span><h2>Your order</h2></div><button class="icon-close" id="closeCart" aria-label="Close cart">×</button></div>
+    <div id="cartItems"></div><div id="cartSummary"></div>
+  </aside>
+  <div class="modal-root" id="modalRoot" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
